@@ -1,0 +1,316 @@
+<resources>
+    <string name="app_name">Notification Saver</string>
+    <string name="notification_listener_label">Notification Saver Access</string>
+
+    <!-- Splash -->
+    <string name="splash_developer_credit">Developed by Amzad Hossain</string>
+    <string name="splash_tagline">Smart local archive for every alert</string>
+    <string name="splash_initializing">Preparing your vault…</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_message">Message</string>
+    <string name="nav_setting">Setting</string>
+
+    <!-- Common -->
+    <string name="cd_app_logo">Notification Saver logo</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_share">Share</string>
+    <string name="action_star">Star</string>
+    <string name="action_unstar">Remove star</string>
+    <string name="action_see_all">See all</string>
+    <string name="action_enable">Enable</string>
+    <string name="action_manage">Manage</string>
+    <string name="action_open_settings">Open Settings</string>
+    <string name="copied_to_clipboard">Copied to clipboard</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_subtitle">Local Notification Vault</string>
+    <string name="dashboard_status_active">Capture Active</string>
+    <string name="dashboard_status_paused">Capture Paused</string>
+    <string name="dashboard_status_permission_needed">Access Needed</string>
+    <string name="dashboard_permission_title">Enable Notification Access</string>
+    <string name="dashboard_permission_desc">Allow Notification Saver to listen for incoming alerts and store them privately on your device.</string>
+    <string name="dashboard_stat_total">Total Saved</string>
+    <string name="dashboard_stat_today">Today</string>
+    <string name="dashboard_stat_starred">Starred</string>
+    <string name="dashboard_stat_apps">Apps</string>
+    <string name="dashboard_top_apps">Top Active Apps</string>
+    <string name="dashboard_recent_title">Recent Notifications</string>
+    <string name="dashboard_send_test">Send Test Alert</string>
+    <string name="dashboard_test_sent">Test notification sent</string>
+    <string name="dashboard_test_title">Welcome to Notification Saver</string>
+    <string name="dashboard_test_body">Your device notifications are saved privately on this phone so you never miss an important message.</string>
+    <string name="dashboard_test_channel_name">Test Alerts</string>
+    <string name="dashboard_test_channel_desc">Used to verify live notification capture</string>
+    <string name="dashboard_empty_title">Your vault is ready</string>
+    <string name="dashboard_empty_desc">Grant notification access or send a test alert to start saving incoming messages automatically.</string>
+    <string name="dashboard_notifications_permission_denied">Notification permission denied. Enable it in system settings to send test alerts.</string>
+
+    <!-- Message Tab -->
+    <string name="message_title">Messages</string>
+    <string name="message_search_placeholder">Search title, message, or app…</string>
+    <string name="message_filter_all">All</string>
+    <string name="message_filter_today">Today</string>
+    <string name="message_filter_starred">Starred</string>
+    <string name="message_group_today">Today</string>
+    <string name="message_group_yesterday">Yesterday</string>
+    <string name="message_group_earlier">Earlier</string>
+    <string name="message_empty_title">No saved notifications</string>
+    <string name="message_empty_desc">Incoming notifications will appear here once Notification Access is enabled.</string>
+    <string name="message_empty_search_title">No matching results</string>
+    <string name="message_empty_search_desc">Try a different keyword or clear the active filter.</string>
+    <string name="message_count_format">%1$d saved</string>
+    <string name="message_deleted">Notification deleted</string>
+    <string name="message_detail_title">Notification Details</string>
+    <string name="message_detail_app">Application</string>
+    <string name="message_detail_package">Package</string>
+    <string name="message_detail_time">Received</string>
+    <string name="message_detail_category">Category</string>
+    <string name="message_detail_no_text">No message body</string>
+    <string name="message_share_chooser">Share notification</string>
+
+    <!-- Setting Tab -->
+    <string name="setting_title">Setting</string>
+    <string name="setting_section_capture">Capture Controls</string>
+    <string name="setting_access_title">Notification Access</string>
+    <string name="setting_access_granted">Granted — listening for alerts</string>
+    <string name="setting_access_denied">Not granted — tap to allow</string>
+    <string name="setting_auto_save_title">Auto-Save Notifications</string>
+    <string name="setting_auto_save_desc">Record new incoming notifications automatically</string>
+    <string name="setting_ignore_ongoing_title">Ignore Ongoing Alerts</string>
+    <string name="setting_ignore_ongoing_desc">Skip persistent items like music players and downloads</string>
+    <string name="setting_dedupe_title">Suppress Duplicates</string>
+    <string name="setting_dedupe_desc">Skip repeated identical alerts within 30 seconds</string>
+    <string name="setting_section_appearance">Appearance &amp; Language</string>
+    <string name="setting_theme_title">Theme</string>
+    <string name="setting_theme_system">System</string>
+    <string name="setting_theme_light">Light</string>
+    <string name="setting_theme_dark">Dark</string>
+    <string name="setting_language_title">Language</string>
+    <string name="setting_language_en">English</string>
+    <string name="setting_language_bn">বাংলা</string>
+    <string name="setting_section_storage">Storage &amp; Privacy</string>
+    <string name="setting_excluded_title">Excluded Apps</string>
+    <string name="setting_excluded_count">%1$d apps muted</string>
+    <string name="setting_excluded_none">All apps allowed</string>
+    <string name="setting_excluded_dialog_title">Excluded Apps</string>
+    <string name="setting_excluded_dialog_empty">No apps have been captured yet. Notifications from new apps will appear here to mute if needed.</string>
+    <string name="setting_retention_title">Auto-Delete Retention</string>
+    <string name="setting_retention_forever">Keep forever</string>
+    <string name="setting_retention_7">7 days</string>
+    <string name="setting_retention_30">30 days</string>
+    <string name="setting_retention_90">90 days</string>
+    <string name="setting_clear_all_title">Clear All Notifications</string>
+    <string name="setting_clear_all_desc">Permanently remove all saved history from this device</string>
+    <string name="setting_clear_dialog_title">Clear all saved notifications?</string>
+    <string name="setting_clear_dialog_desc">This permanently deletes all captured messages from local storage. This action cannot be undone.</string>
+    <string name="setting_cleared_toast">All notifications cleared</string>
+    <string name="setting_section_about">About Application</string>
+    <string name="setting_about_row_title">About Notification Saver</string>
+    <string name="setting_about_row_desc">Version, developer info, website &amp; privacy</string>
+
+    <!-- About Screen -->
+    <string name="about_title">About</string>
+    <string name="about_short_desc">Notification Saver captures and organizes your Android notifications securely on your device so you can search, star, and revisit important messages anytime—with complete privacy and zero cloud uploads.</string>
+    <string name="about_developer_label">Developer Name</string>
+    <string name="about_developer_name">Amzad Hossain</string>
+    <string name="about_website_label">Developer Website</string>
+    <string name="about_website_url">https://amzadmah.blogspot.com/?m=1</string>
+    <string name="about_version_label">Application Version</string>
+    <string name="about_version_format">Version %1$s</string>
+    <string name="about_build_format">Build %1$d</string>
+    <string name="about_privacy_label">Privacy Policy</string>
+    <string name="about_privacy_value">100% On-Device Storage</string>
+    <string name="about_privacy_dialog_title">Privacy Policy</string>
+    <string name="about_privacy_dialog_body">Notification Saver stores all captured notifications strictly inside your device\'s private local database.\n\n• No accounts or login required.\n• No notification data is uploaded to external servers.\n• No advertising trackers or third-party data sharing.\n• You can exclude specific apps or clear your saved history at any time from Setting.</string>
+    <string name="about_open_browser_error">No web browser found to open the link.</string>
+    <string name="about_copyright">© %1$d Amzad Hossain. All rights reserved.</string>
+    <string name="about_app_name_label">Application Name</string>
+
+    <!-- Local Media & Filters -->
+    <string name="message_filter_archived">Archived</string>
+    <string name="message_filter_media">Media</string>
+    <string name="message_sort_newest">Newest first</string>
+    <string name="message_sort_oldest">Oldest first</string>
+    <string name="message_bulk_select">Bulk select</string>
+    <string name="message_bulk_selected_format">%1$d selected</string>
+    <string name="message_bulk_cancel">Cancel selection</string>
+    <string name="message_bulk_archive">Archive selected</string>
+    <string name="message_bulk_delete">Delete selected</string>
+    <string name="message_media_badge_format">%1$d media</string>
+    <string name="message_archive_label">Archive</string>
+    <string name="message_unarchive_label">Unarchive</string>
+    <string name="message_attached_media_format">Attached Media (%1$d)</string>
+    <string name="message_saved_locally">Saved locally</string>
+    <string name="message_open_media">Open</string>
+    <string name="message_export_media">Save to Device</string>
+    <string name="message_save_media_fab">Save Media</string>
+    <string name="message_media_saved_format">%1$d media file(s) saved to local storage</string>
+    <string name="message_media_save_failed">Could not save the selected media file(s).</string>
+    <string name="message_media_open_error">No app found to open this file.</string>
+    <string name="message_media_exported">Saved to device storage (NotificationSaver folder).</string>
+    <string name="message_media_export_failed">Could not export file to device storage.</string>
+    <string name="message_local_vault_name">Local Vault</string>
+    <string name="message_local_vault_shared_title">Shared Media (%1$d)</string>
+    <string name="message_local_vault_picked_title">Saved Media (%1$d)</string>
+    <string name="message_local_vault_body">Stored safely in app-private local storage.</string>
+    <string name="message_meta_notification_id">Notification ID</string>
+    <string name="message_meta_sync_status">Sync Status</string>
+    <string name="message_meta_scheduled_cleanup">Scheduled Cleanup</string>
+
+    <!-- Dashboard Extra -->
+    <string name="dashboard_stat_last_7_days">Last 7 Days</string>
+    <string name="dashboard_stat_authorized_apps">Authorized Apps</string>
+    <string name="dashboard_hero_summary_format">%1$d authorized apps • %2$d saved</string>
+    <string name="dashboard_sheets_sync_title">Google Sheets Sync</string>
+    <string name="dashboard_connected">Connected</string>
+    <string name="dashboard_setup_needed">Setup needed</string>
+    <string name="dashboard_sync_pending">Pending</string>
+    <string name="dashboard_sync_synced">Synced</string>
+    <string name="dashboard_sync_failed">Failed</string>
+    <string name="dashboard_daily_activity_title">Daily Notification Activity (7 Days)</string>
+    <string name="dashboard_quick_apps">Apps</string>
+    <string name="dashboard_empty_no_apps_desc">Enable Notification Access and switch ON authorized apps in App Permissions to start saving.</string>
+    <string name="dashboard_select_apps">Select Apps</string>
+    <string name="dashboard_local_media_format">%1$d local media files</string>
+
+    <!-- Setting Extra -->
+    <string name="setting_sec_1_permissions">1. App Permissions</string>
+    <string name="setting_authorized_apps_title">Authorized Apps</string>
+    <string name="setting_authorized_apps_desc_format">%1$d apps enabled for collection</string>
+    <string name="setting_sec_2_sheets">2. Google Sheets</string>
+    <string name="setting_sheets_config_title">Google Sheets Configuration</string>
+    <string name="setting_sheets_connected_desc">Connected via Apps Script</string>
+    <string name="setting_sheets_setup_desc">Tap to configure Apps Script Web App URL</string>
+    <string name="setting_sec_345_lifecycle">3–5. Retention, Sync &amp; Cleanup</string>
+    <string name="setting_retention_active_format">Active policy: %1$s (calendar-aware)</string>
+    <string name="setting_auto_sync_title">Auto Sync</string>
+    <string name="setting_auto_sync_desc">Sync pending records in background via WorkManager</string>
+    <string name="setting_wifi_only_title">Sync on Wi-Fi Only</string>
+    <string name="setting_wifi_only_desc">Pause cloud uploads on metered mobile data</string>
+    <string name="setting_auto_delete_title">Auto Delete Expired Data</string>
+    <string name="setting_auto_delete_desc">Run daily cleanup of expired local &amp; Google Sheets records</string>
+    <string name="setting_sec_6_storage">6. Storage &amp; Logs</string>
+    <string name="setting_storage_logs_title">Storage, Sync &amp; Cleanup Logs</string>
+    <string name="setting_storage_logs_desc_format">%1$d records • %2$s local media</string>
+    <string name="setting_sec_78_appearance">7–8. Language &amp; Theme</string>
+    <string name="setting_sec_9_security">9. App Security</string>
+    <string name="setting_app_lock_title">App Lock &amp; Biometrics</string>
+    <string name="setting_app_lock_off">Off — tap to set PIN, password, or biometric</string>
+    <string name="setting_app_lock_active_format">%1$s lock active</string>
+
+    <!-- App Permissions Sub-Screen -->
+    <string name="perms_title">App Permissions</string>
+    <string name="perms_access_off_title">Notification Access Off</string>
+    <string name="perms_access_off_desc">Grant Android access to collect enabled apps.</string>
+    <string name="perms_authorized_summary_format">Only %1$d of %2$d apps authorized for collection.</string>
+    <string name="perms_search_placeholder">Search installed apps…</string>
+    <string name="perms_select_all">Select All</string>
+    <string name="perms_deselect_all">Deselect All</string>
+    <string name="perms_saved_count_format">%1$d saved notifications</string>
+
+    <!-- Data Retention Sub-Screen -->
+    <string name="retention_title">Data Retention</string>
+    <string name="retention_info_title">Calendar-aware automatic expiry</string>
+    <string name="retention_info_desc_format">A notification received right now will expire on %1$s. Changing retention recalculates all non-expired local records and Google Sheets rows.</string>
+    <string name="retention_3d">3 Days</string>
+    <string name="retention_7d">7 Days (Default)</string>
+    <string name="retention_15d">15 Days</string>
+    <string name="retention_1m">1 Month</string>
+    <string name="retention_3m">3 Months</string>
+    <string name="retention_6m">6 Months</string>
+    <string name="retention_12m">12 Months</string>
+
+    <!-- Google Sheets & Storage Sub-Screens -->
+    <string name="sheets_title">Google Sheets Setup</string>
+    <string name="sheets_backend_title">Apps Script Backend</string>
+    <string name="sheets_connected_detail">Connected and ready to save notifications to 5 structured Sheets.</string>
+    <string name="sheets_setup_detail">Deploy backend/google-apps-script/Code.gs as a Web App and paste the HTTPS URL below.</string>
+    <string name="sheets_url_label">Apps Script Web App URL</string>
+    <string name="sheets_save_config">Save Configuration</string>
+    <string name="sheets_test_connection">Test Connection</string>
+    <string name="sheets_init_tabs">Init 5 Sheets</string>
+    <string name="sheets_tabs_info_title">Google Sheets Tabs Created Automatically</string>
+    <string name="sheets_tabs_info_body">1. Notifications (18 columns)\n2. Apps (authorized status &amp; counts)\n3. Settings (retention &amp; sync keys)\n4. SyncLogs (upload audit trail)\n5. CleanupLogs (expiry deletion logs)</string>
+
+    <string name="storage_title">Storage &amp; Sync</string>
+    <string name="storage_total_records">Total Local Records</string>
+    <string name="storage_local_media_files">Local Media Files</string>
+    <string name="storage_local_media_size">Local Media Storage</string>
+    <string name="storage_breakdown_title">Local Media Breakdown</string>
+    <string name="storage_cat_images">Images</string>
+    <string name="storage_cat_videos">Videos</string>
+    <string name="storage_cat_documents">Documents</string>
+    <string name="storage_cat_others">Others</string>
+    <string name="storage_sheets_label">Google Sheets</string>
+    <string name="storage_not_connected">Not connected</string>
+    <string name="storage_last_sync">Last Sync</string>
+    <string name="storage_last_cleanup">Last Cleanup</string>
+    <string name="storage_never">Never</string>
+    <string name="storage_sync_now">Sync Now</string>
+    <string name="storage_run_cleanup">Run Cleanup</string>
+    <string name="storage_sync_logs_title">Recent Sync Logs</string>
+    <string name="storage_sync_logs_empty">No sync activity recorded yet.</string>
+    <string name="storage_cleanup_logs_title">Recent Cleanup Logs</string>
+    <string name="storage_cleanup_logs_empty">No cleanup runs recorded yet.</string>
+    <string name="storage_cleanup_log_format">%1$d alerts, %2$d media • %3$s</string>
+
+    <!-- App Security & Lock Screen -->
+    <string name="security_title">App Security</string>
+    <string name="security_current_lock_format">Current Lock: %1$s</string>
+    <string name="security_hash_info">PINs and passwords are stored locally using salted PBKDF2-HMAC-SHA256 hashing — never in plaintext.</string>
+    <string name="security_input_label">Enter new 4–8 digit PIN or password</string>
+    <string name="security_set_pin">Set PIN</string>
+    <string name="security_set_password">Set Password</string>
+    <string name="security_disable_lock">Disable App Lock</string>
+    <string name="security_err_pin">PIN must be at least 4 digits.</string>
+    <string name="security_err_password">Password must be at least 6 characters.</string>
+    <string name="security_pin_enabled">PIN lock enabled.</string>
+    <string name="security_password_enabled">Password lock enabled.</string>
+    <string name="security_disabled">App lock disabled.</string>
+    <string name="security_biometric_title">Biometric Unlock</string>
+    <string name="security_biometric_available">Use fingerprint or face to unlock</string>
+    <string name="security_biometric_unavailable">Biometrics not enrolled on this device</string>
+    <string name="security_timeout_title">Lock Timeout</string>
+    <string name="security_timeout_immediate">Immediate</string>
+    <string name="security_timeout_1m">1 min</string>
+    <string name="security_timeout_5m">5 min</string>
+    <string name="security_timeout_15m">15 min</string>
+    <string name="lock_title">Notification Saver Locked</string>
+    <string name="lock_subtitle_pin">Enter your PIN to continue</string>
+    <string name="lock_subtitle_password">Enter your password to continue</string>
+    <string name="lock_label_pin">PIN</string>
+    <string name="lock_label_password">Password</string>
+    <string name="lock_wrong_credentials">Incorrect credentials. Please try again.</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_bio_title">Unlock Notification Saver</string>
+    <string name="lock_bio_subtitle">Authenticate to access saved notifications</string>
+    <string name="lock_bio_negative_format">Use %1$s</string>
+
+    <!-- Auto Media Download Settings -->
+    <string name="setting_auto_download_media_title">Auto-Download All Media</string>
+    <string name="setting_auto_download_media_desc">Automatically save notification attachments and direct media links to local storage</string>
+    <string name="setting_auto_export_gallery_title">Auto-Save to Gallery &amp; Downloads</string>
+    <string name="setting_auto_export_gallery_desc">Copy saved photos, videos, and files into device Pictures/Movies/Downloads (NotificationSaver)</string>
+    <string name="setting_auto_download_wifi_title">Download Links on Wi-Fi Only</string>
+    <string name="setting_auto_download_wifi_desc">Only auto-download remote HTTPS media links when connected to Wi-Fi</string>
+
+    <!-- Sync Loading Screen -->
+    <string name="sync_loading_title">Syncing to Google Sheets</string>
+    <string name="sync_loading_subtitle">Uploading saved notifications securely. Please wait…</string>
+    <string name="sync_loading_preparing">Checking pending notifications…</string>
+    <string name="sync_loading_count_format">%1$d of %2$d synced</string>
+    <string name="sync_loading_app_format">Uploading: %1$s</string>
+    <string name="sync_loading_run_background">Run in Background</string>
+    <string name="sync_loading_button_syncing">Syncing…</string>
+    <string name="sync_feedback_configure_url">Please save a valid Apps Script Web App URL in Google Sheets settings first.</string>
+    <string name="sync_feedback_queued_offline">Sync queued — it will start automatically once connected to the internet.</string>
+    <string name="sync_feedback_started">Sync started…</string>
+</resources>

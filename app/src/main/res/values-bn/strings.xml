@@ -1,0 +1,316 @@
+<resources>
+    <string name="app_name">Notification Saver</string>
+    <string name="notification_listener_label">নোটিফিকেশন সেভার অ্যাক্সেস</string>
+
+    <!-- Splash -->
+    <string name="splash_developer_credit">Developed by Amzad Hossain</string>
+    <string name="splash_tagline">প্রতিটি নোটিফিকেশনের নিরাপদ লোকাল আর্কাইভ</string>
+    <string name="splash_initializing">ভল্ট প্রস্তুত হচ্ছে…</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">ড্যাশবোর্ড</string>
+    <string name="nav_message">মেসেজ</string>
+    <string name="nav_setting">সেটিং</string>
+
+    <!-- Common -->
+    <string name="cd_app_logo">Notification Saver লোগো</string>
+    <string name="action_back">ফিরে যান</string>
+    <string name="action_close">বন্ধ করুন</string>
+    <string name="action_cancel">বাতিল</string>
+    <string name="action_confirm">নিশ্চিত করুন</string>
+    <string name="action_delete">মুছে ফেলুন</string>
+    <string name="action_clear">সব মুছুন</string>
+    <string name="action_copy">কপি করুন</string>
+    <string name="action_share">শেয়ার করুন</string>
+    <string name="action_star">স্টার দিন</string>
+    <string name="action_unstar">স্টার সরান</string>
+    <string name="action_see_all">সব দেখুন</string>
+    <string name="action_enable">চালু করুন</string>
+    <string name="action_manage">ব্যবস্থাপনা</string>
+    <string name="action_open_settings">সেটিংস খুলুন</string>
+    <string name="copied_to_clipboard">ক্লিপবোর্ডে কপি করা হয়েছে</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_subtitle">লোকাল নোটিফিকেশন ভল্ট</string>
+    <string name="dashboard_status_active">ক্যাপচার চালু আছে</string>
+    <string name="dashboard_status_paused">ক্যাপচার বিরতিতে</string>
+    <string name="dashboard_status_permission_needed">অনুমতি প্রয়োজন</string>
+    <string name="dashboard_permission_title">নোটিফিকেশন অ্যাক্সেস চালু করুন</string>
+    <string name="dashboard_permission_desc">আগত নোটিফিকেশনগুলো পড়তে এবং আপনার ফোনেই গোপনীয়ভাবে সংরক্ষণ করতে অনুমতি দিন।</string>
+    <string name="dashboard_stat_total">মোট সংরক্ষিত</string>
+    <string name="dashboard_stat_today">আজ</string>
+    <string name="dashboard_stat_starred">স্টারকৃত</string>
+    <string name="dashboard_stat_apps">অ্যাপস</string>
+    <string name="dashboard_top_apps">সবচেয়ে সক্রিয় অ্যাপ</string>
+    <string name="dashboard_recent_title">সাম্প্রতিক নোটিফিকেশন</string>
+    <string name="dashboard_send_test">টেস্ট অ্যালার্ট পাঠান</string>
+    <string name="dashboard_test_sent">টেস্ট নোটিফিকেশন পাঠানো হয়েছে</string>
+    <string name="dashboard_test_title">Notification Saver-এ স্বাগতম</string>
+    <string name="dashboard_test_body">আপনার নোটিফিকেশনগুলো এই ফোনেই নিরাপদে সংরক্ষিত থাকে, তাই কোনো গুরুত্বপূর্ণ বার্তা আর হারাবে না।</string>
+    <string name="dashboard_test_channel_name">টেস্ট অ্যালার্ট</string>
+    <string name="dashboard_test_channel_desc">লাইভ নোটিফিকেশন সংরক্ষণ যাচাই করতে ব্যবহৃত</string>
+    <string name="dashboard_empty_title">আপনার ভল্ট প্রস্তুত</string>
+    <string name="dashboard_empty_desc">স্বয়ংক্রিয়ভাবে মেসেজ সংরক্ষণ শুরু করতে নোটিফিকেশন অ্যাক্সেস চালু করুন অথবা একটি টেস্ট অ্যালার্ট পাঠান।</string>
+    <string name="dashboard_notifications_permission_denied">নোটিফিকেশন অনুমতি দেওয়া হয়নি। টেস্ট অ্যালার্ট পাঠাতে সিস্টেম সেটিংস থেকে চালু করুন।</string>
+
+    <!-- Message Tab -->
+    <string name="message_title">মেসেজ</string>
+    <string name="message_search_placeholder">শিরোনাম, বার্তা বা অ্যাপ খুঁজুন…</string>
+    <string name="message_filter_all">সব</string>
+    <string name="message_filter_today">আজ</string>
+    <string name="message_filter_starred">স্টারকৃত</string>
+    <string name="message_group_today">আজ</string>
+    <string name="message_group_yesterday">গতকাল</string>
+    <string name="message_group_earlier">আগের</string>
+    <string name="message_empty_title">কোনো সংরক্ষিত নোটিফিকেশন নেই</string>
+    <string name="message_empty_desc">নোটিফিকেশন অ্যাক্সেস চালু করলে আগত নোটিফিকেশন এখানে দেখা যাবে।</string>
+    <string name="message_empty_search_title">কোনো ফলাফল পাওয়া যায়নি</string>
+    <string name="message_empty_search_desc">ভিন্ন কোনো শব্দ লিখে খুঁজুন অথবা ফিল্টার পরিষ্কার করুন।</string>
+    <string name="message_count_format">%1$dটি সংরক্ষিত</string>
+    <string name="message_deleted">নোটিফিকেশন মুছে ফেলা হয়েছে</string>
+    <string name="message_detail_title">নোটিফিকেশনের বিস্তারিত</string>
+    <string name="message_detail_app">অ্যাপ্লিকেশন</string>
+    <string name="message_detail_package">প্যাকেজ</string>
+    <string name="message_detail_time">প্রাপ্তির সময়</string>
+    <string name="message_detail_category">ধরন</string>
+    <string name="message_detail_no_text">কোনো বার্তা নেই</string>
+    <string name="message_share_chooser">নোটিফিকেশন শেয়ার করুন</string>
+
+    <!-- Setting Tab -->
+    <string name="setting_title">সেটিং</string>
+    <string name="setting_section_capture">ক্যাপচার নিয়ন্ত্রণ</string>
+    <string name="setting_access_title">নোটিফিকেশন অ্যাক্সেস</string>
+    <string name="setting_access_granted">অনুমতি দেওয়া আছে — নোটিফিকেশন সংরক্ষণ চলছে</string>
+    <string name="setting_access_denied">অনুমতি নেই — চালু করতে ট্যাপ করুন</string>
+    <string name="setting_auto_save_title">স্বয়ংক্রিয়ভাবে সংরক্ষণ</string>
+    <string name="setting_auto_save_desc">নতুন আগত নোটিফিকেশন নিজে থেকে সংরক্ষণ করুন</string>
+    <string name="setting_ignore_ongoing_title">চলমান অ্যালার্ট বাদ দিন</string>
+    <string name="setting_ignore_ongoing_desc">মিউজিক প্লেয়ার বা ডাউনলোডের মতো স্থায়ী নোটিফিকেশন এড়িয়ে চলুন</string>
+    <string name="setting_dedupe_title">ডুপ্লিকেট বাদ দিন</string>
+    <string name="setting_dedupe_desc">৩০ সেকেন্ডের মধ্যে আসা একই নোটিফিকেশন পুনরায় সংরক্ষণ করবেন না</string>
+    <string name="setting_section_appearance">থিম ও ভাষা</string>
+    <string name="setting_theme_title">থিম</string>
+    <string name="setting_theme_system">সিস্টেম</string>
+    <string name="setting_theme_light">লাইট</string>
+    <string name="setting_theme_dark">ডার্ক</string>
+    <string name="setting_language_title">ভাষা</string>
+    <string name="setting_language_en">English</string>
+    <string name="setting_language_bn">বাংলা</string>
+    <string name="setting_section_storage">স্টোরেজ ও গোপনীয়তা</string>
+    <string name="setting_excluded_title">বাদ দেওয়া অ্যাপস</string>
+    <string name="setting_excluded_count">%1$dটি অ্যাপ মিউট করা</string>
+    <string name="setting_excluded_none">সব অ্যাপ অনুমোদিত</string>
+    <string name="setting_excluded_dialog_title">বাদ দেওয়া অ্যাপস</string>
+    <string name="setting_excluded_dialog_empty">এখনো কোনো অ্যাপের নোটিফিকেশন আসেনি। নতুন অ্যাপ এলে এখান থেকে বাদ দিতে পারবেন।</string>
+    <string name="setting_retention_title">স্বয়ংক্রিয় মুছে ফেলার সময়কাল</string>
+    <string name="setting_retention_forever">সবসময় রাখুন</string>
+    <string name="setting_retention_7">৭ দিন</string>
+    <string name="setting_retention_30">৩০ দিন</string>
+    <string name="setting_retention_90">৯০ দিন</string>
+    <string name="setting_clear_all_title">সব নোটিফিকেশন মুছে ফেলুন</string>
+    <string name="setting_clear_all_desc">এই ডিভাইসের সংরক্ষিত সব ইতিহাস স্থায়ীভাবে মুছে ফেলুন</string>
+    <string name="setting_clear_dialog_title">সব সংরক্ষিত নোটিফিকেশন মুছে ফেলবেন?</string>
+    <string name="setting_clear_dialog_desc">এটি লোকাল স্টোরেজ থেকে সব মেসেজ স্থায়ীভাবে মুছে ফেলবে। এটি পুনরুদ্ধার করা যাবে না।</string>
+    <string name="setting_cleared_toast">সব নোটিফিকেশন মুছে ফেলা হয়েছে</string>
+    <string name="setting_section_about">অ্যাপ্লিকেশন সম্পর্কে</string>
+    <string name="setting_about_row_title">Notification Saver সম্পর্কে</string>
+    <string name="setting_about_row_desc">ভার্সন, ডেভেলপার তথ্য, ওয়েবসাইট ও গোপনীয়তা</string>
+
+    <!-- About Screen -->
+    <string name="about_title">সম্পর্কে</string>
+    <string name="about_short_desc">Notification Saver আপনার অ্যান্ড্রয়েড নোটিফিকেশনগুলো নিরাপদে আপনার ফোনেই সংরক্ষণ ও সাজিয়ে রাখে, যাতে আপনি সম্পূর্ণ গোপনীয়তার সাথে যেকোনো সময় গুরুত্বপূর্ণ বার্তা খুঁজতে, স্টার দিতে ও পড়তে পারেন।</string>
+    <string name="about_developer_label">ডেভেলপারের নাম</string>
+    <string name="about_developer_name">Amzad Hossain</string>
+    <string name="about_website_label">ডেভেলপার ওয়েবসাইট</string>
+    <string name="about_website_url">https://amzadmah.blogspot.com/?m=1</string>
+    <string name="about_version_label">অ্যাপ্লিকেশন ভার্সন</string>
+    <string name="about_version_format">ভার্সন %1$s</string>
+    <string name="about_build_format">বিল্ড %1$d</string>
+    <string name="about_privacy_label">গোপনীয়তা নীতি</string>
+    <string name="about_privacy_value">১০০% ডিভাইসে সংরক্ষিত</string>
+    <string name="about_privacy_dialog_title">গোপনীয়তা নীতি</string>
+    <string name="about_privacy_dialog_body">Notification Saver আপনার সব সংরক্ষিত নোটিফিকেশন শুধুমাত্র এই ডিভাইসের নিজস্ব লোকাল ডাটাবেসে রাখে।\n\n• কোনো অ্যাকাউন্ট বা লগইনের প্রয়োজন নেই।\n• কোনো নোটিফিকেশন তথ্য বাইরের সার্ভারে আপলোড করা হয় না।\n• কোনো বিজ্ঞাপন ট্র্যাকার বা তৃতীয় পক্ষের সাথে তথ্য শেয়ার করা হয় না।\n• আপনি সেটিং থেকে যেকোনো সময় অ্যাপ বাদ দিতে বা সব ইতিহাস মুছে ফেলতে পারেন।</string>
+    <string name="about_open_browser_error">লিংকটি খোলার জন্য কোনো ওয়েব ব্রাউজার পাওয়া যায়নি।</string>
+    <string name="about_copyright">© %1$d Amzad Hossain. সর্বস্বত্ব সংরক্ষিত।</string>
+    <string name="about_app_name_label">অ্যাপ্লিকেশনের নাম</string>
+
+    <!-- Local Media & Filters -->
+    <string name="message_filter_archived">আর্কাইভ</string>
+    <string name="message_filter_media">মিডিয়া</string>
+    <string name="message_sort_newest">নতুন আগে</string>
+    <string name="message_sort_oldest">পুরোনো আগে</string>
+    <string name="message_bulk_select">একাধিক নির্বাচন</string>
+    <string name="message_bulk_selected_format">%1$dটি নির্বাচিত</string>
+    <string name="message_bulk_cancel">নির্বাচন বাতিল</string>
+    <string name="message_bulk_archive">নির্বাচিত আর্কাইভ করুন</string>
+    <string name="message_bulk_delete">নির্বাচিত মুছুন</string>
+    <string name="message_media_badge_format">%1$dটি মিডিয়া</string>
+    <string name="message_archive_label">আর্কাইভ</string>
+    <string name="message_unarchive_label">আনআর্কাইভ</string>
+    <string name="message_attached_media_format">সংযুক্ত মিডিয়া (%1$d)</string>
+    <string name="message_saved_locally">লোকালে সংরক্ষিত</string>
+    <string name="message_open_media">খুলুন</string>
+    <string name="message_export_media">ফোনে সেভ করুন</string>
+    <string name="message_save_media_fab">মিডিয়া সেভ</string>
+    <string name="message_media_saved_format">%1$dটি মিডিয়া ফাইল লোকাল স্টোরেজে সংরক্ষিত হয়েছে</string>
+    <string name="message_media_save_failed">নির্বাচিত মিডিয়া ফাইল সংরক্ষণ করা যায়নি।</string>
+    <string name="message_media_open_error">এই ফাইলটি খোলার জন্য কোনো অ্যাপ পাওয়া যায়নি।</string>
+    <string name="message_media_exported">ডিভাইস স্টোরেজে (NotificationSaver ফোল্ডারে) সেভ হয়েছে।</string>
+    <string name="message_media_export_failed">ফাইলটি ডিভাইস স্টোরেজে সেভ করা যায়নি।</string>
+    <string name="message_local_vault_name">লোকাল ভল্ট</string>
+    <string name="message_local_vault_shared_title">শেয়ার করা মিডিয়া (%1$d)</string>
+    <string name="message_local_vault_picked_title">সংরক্ষিত মিডিয়া (%1$d)</string>
+    <string name="message_local_vault_body">অ্যাপের নিরাপদ লোকাল স্টোরেজে সংরক্ষিত।</string>
+    <string name="message_meta_notification_id">নোটিফিকেশন আইডি</string>
+    <string name="message_meta_sync_status">সিঙ্ক অবস্থা</string>
+    <string name="message_meta_scheduled_cleanup">নির্ধারিত ক্লিনআপ</string>
+
+    <!-- Dashboard Extra -->
+    <string name="dashboard_stat_last_7_days">গত ৭ দিন</string>
+    <string name="dashboard_stat_authorized_apps">অনুমোদিত অ্যাপ</string>
+    <string name="dashboard_hero_summary_format">%1$dটি অনুমোদিত অ্যাপ • %2$dটি সংরক্ষিত</string>
+    <string name="dashboard_sheets_sync_title">Google Sheets সিঙ্ক</string>
+    <string name="dashboard_connected">সংযুক্ত</string>
+    <string name="dashboard_setup_needed">সেটআপ প্রয়োজন</string>
+    <string name="dashboard_sync_pending">অপেক্ষমাণ</string>
+    <string name="dashboard_sync_synced">সিঙ্ক হয়েছে</string>
+    <string name="dashboard_sync_failed">ব্যর্থ</string>
+    <string name="dashboard_daily_activity_title">দৈনিক নোটিফিকেশন কার্যক্রম (৭ দিন)</string>
+    <string name="dashboard_quick_apps">অ্যাপস</string>
+    <string name="dashboard_empty_no_apps_desc">সংরক্ষণ শুরু করতে নোটিফিকেশন অ্যাক্সেস চালু করুন এবং অ্যাপ পারমিশন থেকে প্রয়োজনীয় অ্যাপগুলো ON করুন।</string>
+    <string name="dashboard_select_apps">অ্যাপ নির্বাচন</string>
+    <string name="dashboard_local_media_format">%1$dটি লোকাল মিডিয়া ফাইল</string>
+
+    <!-- Setting Extra -->
+    <string name="setting_sec_1_permissions">১. অ্যাপ পারমিশন</string>
+    <string name="setting_authorized_apps_title">অনুমোদিত অ্যাপস</string>
+    <string name="setting_authorized_apps_desc_format">%1$dটি অ্যাপ সংগ্রহের জন্য চালু আছে</string>
+    <string name="setting_sec_2_sheets">২. Google Sheets</string>
+    <string name="setting_sheets_config_title">Google Sheets কনফিগারেশন</string>
+    <string name="setting_sheets_connected_desc">Apps Script এর মাধ্যমে সংযুক্ত</string>
+    <string name="setting_sheets_setup_desc">Apps Script Web App URL সেট করতে ট্যাপ করুন</string>
+    <string name="setting_sec_345_lifecycle">৩–৫. রিটেনশন, সিঙ্ক ও ক্লিনআপ</string>
+    <string name="setting_retention_active_format">সক্রিয় নীতি: %1$s (ক্যালেন্ডার ভিত্তিক)</string>
+    <string name="setting_auto_sync_title">অটো সিঙ্ক</string>
+    <string name="setting_auto_sync_desc">WorkManager দিয়ে ব্যাকগ্রাউন্ডে অপেক্ষমাণ ডেটা সিঙ্ক করুন</string>
+    <string name="setting_wifi_only_title">শুধুমাত্র Wi-Fi তে সিঙ্ক</string>
+    <string name="setting_wifi_only_desc">মোবাইল ডেটায় ক্লাউড আপলোড বিরত রাখুন</string>
+    <string name="setting_auto_delete_title">মেয়াদোত্তীর্ণ ডেটা স্বয়ংক্রিয়ভাবে মুছুন</string>
+    <string name="setting_auto_delete_desc">প্রতিদিন মেয়াদোত্তীর্ণ লোকাল ও Google Sheets রেকর্ড পরিষ্কার করুন</string>
+    <string name="setting_sec_6_storage">৬. স্টোরেজ ও লগ</string>
+    <string name="setting_storage_logs_title">স্টোরেজ, সিঙ্ক ও ক্লিনআপ লগ</string>
+    <string name="setting_storage_logs_desc_format">%1$dটি রেকর্ড • %2$s লোকাল মিডিয়া</string>
+    <string name="setting_sec_78_appearance">৭–৮. ভাষা ও থিম</string>
+    <string name="setting_sec_9_security">৯. অ্যাপ নিরাপত্তা</string>
+    <string name="setting_app_lock_title">অ্যাপ লক ও বায়োমেট্রিক</string>
+    <string name="setting_app_lock_off">বন্ধ — পিন, পাসওয়ার্ড বা বায়োমেট্রিক সেট করতে ট্যাপ করুন</string>
+    <string name="setting_app_lock_active_format">%1$s লক চালু আছে</string>
+
+    <!-- App Permissions Sub-Screen -->
+    <string name="perms_title">অ্যাপ পারমিশন</string>
+    <string name="perms_access_off_title">নোটিফিকেশন অ্যাক্সেস বন্ধ</string>
+    <string name="perms_access_off_desc">নির্বাচিত অ্যাপের নোটিফিকেশন সংরক্ষণ করতে অ্যাক্সেস দিন।</string>
+    <string name="perms_authorized_summary_format">%2$dটির মধ্যে শুধুমাত্র %1$dটি অ্যাপ অনুমোদিত।</string>
+    <string name="perms_search_placeholder">ইনস্টল করা অ্যাপ খুঁজুন…</string>
+    <string name="perms_select_all">সব নির্বাচন</string>
+    <string name="perms_deselect_all">সব বাতিল</string>
+    <string name="perms_saved_count_format">%1$dটি সংরক্ষিত নোটিফিকেশন</string>
+
+    <!-- Data Retention Sub-Screen -->
+    <string name="retention_title">ডেটা রিটেনশন</string>
+    <string name="retention_info_title">ক্যালেন্ডার ভিত্তিক স্বয়ংক্রিয় মেয়াদ</string>
+    <string name="retention_info_desc_format">এখন প্রাপ্ত একটি নোটিফিকেশনের মেয়াদ শেষ হবে %1$s তারিখে। নীতি পরিবর্তন করলে সব লোকাল ও Google Sheets রেকর্ডের মেয়াদ পুনরায় হিসাব হবে।</string>
+    <string name="retention_3d">৩ দিন</string>
+    <string name="retention_7d">৭ দিন (ডিফল্ট)</string>
+    <string name="retention_15d">১৫ দিন</string>
+    <string name="retention_1m">১ মাস</string>
+    <string name="retention_3m">৩ মাস</string>
+    <string name="retention_6m">৬ মাস</string>
+    <string name="retention_12m">১২ মাস</string>
+
+    <!-- Google Sheets & Storage Sub-Screens -->
+    <string name="sheets_title">Google Sheets সেটআপ</string>
+    <string name="sheets_backend_title">Apps Script ব্যাকএন্ড</string>
+    <string name="sheets_connected_detail">সংযুক্ত এবং ৫টি কাঠামোবদ্ধ শিটে নোটিফিকেশন সংরক্ষণে প্রস্তুত।</string>
+    <string name="sheets_setup_detail">backend/google-apps-script/Code.gs Web App হিসেবে ডিপ্লয় করে HTTPS URL নিচে দিন।</string>
+    <string name="sheets_url_label">Apps Script Web App URL</string>
+    <string name="sheets_save_config">কনফিগারেশন সংরক্ষণ</string>
+    <string name="sheets_test_connection">সংযোগ পরীক্ষা</string>
+    <string name="sheets_init_tabs">৫টি শিট তৈরি</string>
+    <string name="sheets_tabs_info_title">স্বয়ংক্রিয়ভাবে তৈরি Google Sheets ট্যাব</string>
+    <string name="sheets_tabs_info_body">১. Notifications (১৮ কলাম)\n২. Apps (অনুমোদন ও সংখ্যা)\n৩. Settings (রিটেনশন ও সিঙ্ক সেটিংস)\n৪. SyncLogs (সিঙ্ক অডিট লগ)\n৫. CleanupLogs (মেয়াদোত্তীর্ণ ডিলিট লগ)</string>
+
+    <string name="storage_title">স্টোরেজ ও সিঙ্ক</string>
+    <string name="storage_total_records">মোট লোকাল রেকর্ড</string>
+    <string name="storage_local_media_files">লোকাল মিডিয়া ফাইল</string>
+    <string name="storage_local_media_size">লোকাল মিডিয়া স্টোরেজ</string>
+    <string name="storage_breakdown_title">লোকাল মিডিয়া বিবরণ</string>
+    <string name="storage_cat_images">ছবি</string>
+    <string name="storage_cat_videos">ভিডিও</string>
+    <string name="storage_cat_documents">ডকুমেন্ট</string>
+    <string name="storage_cat_others">অন্যান্য</string>
+    <string name="storage_sheets_label">Google Sheets</string>
+    <string name="storage_not_connected">সংযুক্ত নয়</string>
+    <string name="storage_last_sync">সর্বশেষ সিঙ্ক</string>
+    <string name="storage_last_cleanup">সর্বশেষ ক্লিনআপ</string>
+    <string name="storage_never">কখনো নয়</string>
+    <string name="storage_sync_now">এখনই সিঙ্ক</string>
+    <string name="storage_run_cleanup">ক্লিনআপ চালান</string>
+    <string name="storage_sync_logs_title">সাম্প্রতিক সিঙ্ক লগ</string>
+    <string name="storage_sync_logs_empty">এখনো কোনো সিঙ্ক লগ নেই।</string>
+    <string name="storage_cleanup_logs_title">সাম্প্রতিক ক্লিনআপ লগ</string>
+    <string name="storage_cleanup_logs_empty">এখনো কোনো ক্লিনআপ চালানো হয়নি।</string>
+    <string name="storage_cleanup_log_format">%1$dটি অ্যালার্ট, %2$dটি মিডিয়া • %3$s</string>
+
+    <!-- App Security & Lock Screen -->
+    <string name="security_title">অ্যাপ নিরাপত্তা</string>
+    <string name="security_current_lock_format">বর্তমান লক: %1$s</string>
+    <string name="security_hash_info">পিন ও পাসওয়ার্ড PBKDF2-HMAC-SHA256 হ্যাশ করে নিরাপদে লোকালে সংরক্ষিত থাকে।</string>
+    <string name="security_input_label">নতুন ৪–৮ সংখ্যার পিন বা পাসওয়ার্ড দিন</string>
+    <string name="security_set_pin">পিন সেট করুন</string>
+    <string name="security_set_password">পাসওয়ার্ড সেট করুন</string>
+    <string name="security_disable_lock">অ্যাপ লক বন্ধ করুন</string>
+    <string name="security_err_pin">পিন কমপক্ষে ৪ সংখ্যার হতে হবে।</string>
+    <string name="security_err_password">পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।</string>
+    <string name="security_pin_enabled">পিন লক চালু করা হয়েছে।</string>
+    <string name="security_password_enabled">পাসওয়ার্ড লক চালু করা হয়েছে।</string>
+    <string name="security_disabled">অ্যাপ লক বন্ধ করা হয়েছে।</string>
+    <string name="security_biometric_title">বায়োমেট্রিক আনলক</string>
+    <string name="security_biometric_available">আনলক করতে ফিঙ্গারপ্রিন্ট বা ফেস ব্যবহার করুন</string>
+    <string name="security_biometric_unavailable">এই ডিভাইসে বায়োমেট্রিক সেট করা নেই</string>
+    <string name="security_timeout_title">লক টাইমআউট</string>
+    <string name="security_timeout_immediate">সাথে সাথে</string>
+    <string name="security_timeout_1m">১ মিনিট</string>
+    <string name="security_timeout_5m">৫ মিনিট</string>
+    <string name="security_timeout_15m">১৫ মিনিট</string>
+    <string name="lock_title">Notification Saver লক করা</string>
+    <string name="lock_subtitle_pin">চালিয়ে যেতে আপনার পিন দিন</string>
+    <string name="lock_subtitle_password">চালিয়ে যেতে আপনার পাসওয়ার্ড দিন</string>
+    <string name="lock_label_pin">পিন</string>
+    <string name="lock_label_password">পাসওয়ার্ড</string>
+    <string name="lock_wrong_credentials">ভুল পিন বা পাসওয়ার্ড। আবার চেষ্টা করুন।</string>
+    <string name="lock_unlock">আনলক করুন</string>
+    <string name="lock_bio_title">Notification Saver আনলক করুন</string>
+    <string name="lock_bio_subtitle">সংরক্ষিত নোটিফিকেশন দেখতে যাচাই করুন</string>
+    <string name="lock_bio_negative_format">%1$s ব্যবহার করুন</string>
+
+    <!-- Auto Media Download Settings -->
+    <string name="setting_auto_download_media_title">সকল মিডিয়া অটো ডাউনলোড</string>
+    <string name="setting_auto_download_media_desc">নোটিফিকেশনের সব সংযুক্ত মিডিয়া ও সরাসরি মিডিয়া লিংক স্বয়ংক্রিয়ভাবে লোকাল স্টোরেজে সেভ করুন</string>
+    <string name="setting_auto_export_gallery_title">গ্যালারি ও ডাউনলোডে অটো সেভ</string>
+    <string name="setting_auto_export_gallery_desc">সেভ করা ছবি, ভিডিও ও ফাইল স্বয়ংক্রিয়ভাবে ফোনের Pictures/Movies/Downloads (NotificationSaver) ফোল্ডারে রাখুন</string>
+    <string name="setting_auto_download_wifi_title">শুধু Wi-Fi তে লিংক ডাউনলোড</string>
+    <string name="setting_auto_download_wifi_desc">রিমোট HTTPS মিডিয়া লিংক শুধুমাত্র Wi-Fi চালু থাকলে অটো ডাউনলোড করুন</string>
+
+    <!-- Sync Loading Screen -->
+    <string name="sync_loading_title">Google Sheets-এ সিঙ্ক হচ্ছে</string>
+    <string name="sync_loading_subtitle">সংরক্ষিত নোটিফিকেশন নিরাপদে আপলোড হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন…</string>
+    <string name="sync_loading_preparing">অপেক্ষমাণ নোটিফিকেশন যাচাই হচ্ছে…</string>
+    <string name="sync_loading_count_format">%2$dটির মধ্যে %1$dটি সিঙ্ক হচ্ছে</string>
+    <string name="sync_loading_app_format">আপলোড হচ্ছে: %1$s</string>
+    <string name="sync_loading_run_background">ব্যাকগ্রাউন্ডে চালান</string>
+    <string name="sync_loading_button_syncing">সিঙ্ক হচ্ছে…</string>
+    <string name="sync_feedback_configure_url">অনুগ্রহ করে আগে Google Sheets সেটিংসে সঠিক Apps Script Web App URL সংরক্ষণ করুন।</string>
+    <string name="sync_feedback_queued_offline">সিঙ্ক সারিতে রাখা হয়েছে — ইন্টারনেট সংযোগ পেলেই স্বয়ংক্রিয়ভাবে শুরু হবে।</string>
+    <string name="sync_feedback_started">সিঙ্ক শুরু হয়েছে…</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Notification Saver",
+  "description": "Save, search, and organize device notifications locally with privacy-first storage, bilingual English and Bangla support, and light/dark themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
