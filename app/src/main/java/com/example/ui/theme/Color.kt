@@ -1,6 +1,7 @@
 package com.example.ui.theme
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 
 // Brand Core — Petrol Teal & Mint Cyan (matches Notification Saver logo)
 val BrandPetrol = Color(0xFF094658)
@@ -80,25 +81,30 @@ val StatusDangerDark = Color(0xFFFFB4AB)
 val StarGold = Color(0xFFF5A623)
 
 @androidx.compose.runtime.Composable
-fun statusSuccessColor(): Color {
-    val isDark = androidx.compose.material3.MaterialTheme.colorScheme.background.let {
+fun isDarkBackground(): Boolean {
+    return androidx.compose.material3.MaterialTheme.colorScheme.background.let {
         (0.299f * it.red + 0.587f * it.green + 0.114f * it.blue) < 0.5f
     }
-    return if (isDark) StatusSuccessDark else StatusSuccessLight
 }
 
 @androidx.compose.runtime.Composable
-fun statusWarningColor(): Color {
-    val isDark = androidx.compose.material3.MaterialTheme.colorScheme.background.let {
-        (0.299f * it.red + 0.587f * it.green + 0.114f * it.blue) < 0.5f
-    }
-    return if (isDark) StatusWarningDark else StatusWarningLight
+fun elevatedCardColor(): Color {
+    val scheme = androidx.compose.material3.MaterialTheme.colorScheme
+    return if (isDarkBackground()) scheme.surfaceContainer else scheme.surfaceContainerLowest
 }
 
 @androidx.compose.runtime.Composable
-fun statusDangerColor(): Color {
-    val isDark = androidx.compose.material3.MaterialTheme.colorScheme.background.let {
-        (0.299f * it.red + 0.587f * it.green + 0.114f * it.blue) < 0.5f
-    }
-    return if (isDark) StatusDangerDark else StatusDangerLight
+fun subtleCardBorder(): androidx.compose.foundation.BorderStroke {
+    val scheme = androidx.compose.material3.MaterialTheme.colorScheme
+    val alpha = if (isDarkBackground()) 0.36f else 0.24f
+    return androidx.compose.foundation.BorderStroke(1.dp, scheme.outlineVariant.copy(alpha = alpha))
 }
+
+@androidx.compose.runtime.Composable
+fun statusSuccessColor(): Color = if (isDarkBackground()) StatusSuccessDark else StatusSuccessLight
+
+@androidx.compose.runtime.Composable
+fun statusWarningColor(): Color = if (isDarkBackground()) StatusWarningDark else StatusWarningLight
+
+@androidx.compose.runtime.Composable
+fun statusDangerColor(): Color = if (isDarkBackground()) StatusDangerDark else StatusDangerLight

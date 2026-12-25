@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -63,6 +64,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.ThemeMode
@@ -71,8 +73,10 @@ import com.example.ui.MainUiState
 import com.example.ui.SettingSubScreen
 import com.example.ui.i18n.AppLanguage
 import com.example.ui.i18n.appString
+import com.example.ui.theme.elevatedCardColor
 import com.example.ui.theme.statusSuccessColor
 import com.example.ui.theme.statusWarningColor
+import com.example.ui.theme.subtleCardBorder
 import com.example.util.SystemHelpers
 
 @Composable
@@ -311,7 +315,7 @@ fun SettingScreen(
                                     onClick = { onSelectLanguage(lang) },
                                     shape = SegmentedButtonDefaults.itemShape(idx, langs.size),
                                     modifier = Modifier.testTag("lang_option_${lang.code}"),
-                                ) { Text(label, maxLines = 1) }
+                                ) { Text(label, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) }
                             }
                         }
                     }
@@ -335,7 +339,7 @@ fun SettingScreen(
                                     onClick = { onSelectThemeMode(mode) },
                                     shape = SegmentedButtonDefaults.itemShape(idx, themes.size),
                                     modifier = Modifier.testTag("theme_option_${mode.key}"),
-                                ) { Text(label, maxLines = 1) }
+                                ) { Text(label, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) }
                             }
                         }
                     }
@@ -364,7 +368,7 @@ fun SettingScreen(
 
             // 10. About Application (NOT a 4th bottom navigation tab)
             item(key = "s10_about") {
-                SectionLabel("10. ${appString(R.string.setting_section_about)}")
+                SectionLabel(appString(R.string.setting_sec_10_about))
                 Spacer(modifier = Modifier.height(6.dp))
                 SettingsGroupCard {
                     SettingNavRow(
@@ -423,7 +427,8 @@ private fun SettingsGroupCard(content: @Composable () -> Unit) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        color = elevatedCardColor(),
+        border = subtleCardBorder(),
         tonalElevation = 1.dp,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) { content() }
@@ -463,6 +468,7 @@ private fun SettingSwitchRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 56.dp)
             .clickable { onCheckedChange(!checked) }
             .padding(horizontal = 16.dp, vertical = 12.dp)
             .testTag(testTag),
@@ -494,6 +500,7 @@ private fun SettingNavRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .heightIn(min = 56.dp)
             .clickable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 14.dp)
             .testTag(testTag),

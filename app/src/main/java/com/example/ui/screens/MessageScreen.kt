@@ -48,6 +48,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.SavedNotification
@@ -57,6 +58,7 @@ import com.example.ui.SortOrder
 import com.example.ui.components.EmptyStateView
 import com.example.ui.components.NotificationItemCard
 import com.example.ui.i18n.appString
+import com.example.ui.theme.elevatedCardColor
 import com.example.util.SystemHelpers
 
 @Composable
@@ -176,8 +178,11 @@ fun MessageScreen(
                         text = appString(R.string.message_title),
                         style = MaterialTheme.typography.headlineMedium,
                         color = MaterialTheme.colorScheme.onBackground,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     )
+                    Spacer(modifier = Modifier.width(8.dp))
                     Surface(
                         shape = RoundedCornerShape(50),
                         color = MaterialTheme.colorScheme.primaryContainer,
@@ -186,6 +191,7 @@ fun MessageScreen(
                             text = appString(R.string.message_count_format, filtered.size),
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            maxLines = 1,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
                         )
                     }
@@ -231,8 +237,8 @@ fun MessageScreen(
                 singleLine = true,
                 shape = RoundedCornerShape(18.dp),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+                    focusedContainerColor = elevatedCardColor(),
+                    unfocusedContainerColor = elevatedCardColor(),
                     focusedBorderColor = MaterialTheme.colorScheme.primary,
                     unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f),
                 ),
@@ -305,7 +311,14 @@ fun MessageScreen(
                     FilterChip(
                         selected = state.selectedAppPackage == stat.packageName,
                         onClick = { onSelectAppFilter(stat.packageName) },
-                        label = { Text(stat.appName, maxLines = 1) },
+                        label = {
+                            Text(
+                                stat.appName,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.widthIn(max = 140.dp),
+                            )
+                        },
                     )
                 }
             }
@@ -348,12 +361,17 @@ fun MessageScreen(
                             Row(
                                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 2.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
                                     text = sectionLabel,
                                     style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.primary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f),
                                 )
+                                Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     text = if (state.sortOrder == SortOrder.NEWEST_FIRST) {
                                         appString(R.string.message_sort_newest)
@@ -362,6 +380,7 @@ fun MessageScreen(
                                     },
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
                                 )
                             }
                         }

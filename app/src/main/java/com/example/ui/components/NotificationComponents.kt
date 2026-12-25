@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -72,9 +74,11 @@ import com.example.data.SavedNotification
 import com.example.ui.i18n.LocalAppLocale
 import com.example.ui.i18n.appString
 import com.example.ui.theme.StarGold
+import com.example.ui.theme.elevatedCardColor
 import com.example.ui.theme.statusDangerColor
 import com.example.ui.theme.statusSuccessColor
 import com.example.ui.theme.statusWarningColor
+import com.example.ui.theme.subtleCardBorder
 import com.example.util.SystemHelpers
 import java.io.File
 import kotlin.math.abs
@@ -149,8 +153,9 @@ fun NotificationItemCard(
         color = if (isSelected) {
             MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
         } else {
-            MaterialTheme.colorScheme.surfaceContainerLowest
+            elevatedCardColor()
         },
+        border = subtleCardBorder(),
         tonalElevation = 1.dp,
     ) {
         Row(
@@ -396,7 +401,8 @@ fun NotificationDetailSheet(
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                color = elevatedCardColor(),
+                border = subtleCardBorder(),
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Text(
@@ -486,6 +492,7 @@ fun NotificationDetailSheet(
             ) {
                 FilledTonalButton(
                     onClick = onCopy,
+                    contentPadding = PaddingValues(horizontal = 10.dp),
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp)
@@ -493,10 +500,11 @@ fun NotificationDetailSheet(
                 ) {
                     Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(appString(R.string.action_copy), maxLines = 1)
+                    Text(appString(R.string.action_copy), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 FilledTonalButton(
                     onClick = onShare,
+                    contentPadding = PaddingValues(horizontal = 10.dp),
                     modifier = Modifier
                         .weight(1f)
                         .height(48.dp)
@@ -504,7 +512,7 @@ fun NotificationDetailSheet(
                 ) {
                     Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text(appString(R.string.action_share), maxLines = 1)
+                    Text(appString(R.string.action_share), maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
 
@@ -549,7 +557,8 @@ private fun MediaAttachmentPreviewCard(
             .clip(MaterialTheme.shapes.medium)
             .clickable(enabled = fileExists, onClick = onOpen),
         shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        color = elevatedCardColor(),
+        border = subtleCardBorder(),
         tonalElevation = 1.dp,
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
@@ -610,6 +619,7 @@ private fun MediaAttachmentPreviewCard(
                 ) {
                     FilledTonalButton(
                         onClick = onOpen,
+                        contentPadding = PaddingValues(horizontal = 10.dp),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
@@ -617,10 +627,11 @@ private fun MediaAttachmentPreviewCard(
                     ) {
                         Icon(Icons.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(appString(R.string.message_open_media), maxLines = 1)
+                        Text(appString(R.string.message_open_media), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     OutlinedButton(
                         onClick = onExport,
+                        contentPadding = PaddingValues(horizontal = 10.dp),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
@@ -645,20 +656,23 @@ private fun DetailMetaRow(label: String, value: String) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
+        verticalAlignment = Alignment.Top,
     ) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.widthIn(max = 150.dp),
         )
         Spacer(modifier = Modifier.width(12.dp))
         Text(
             text = value,
             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
             color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
+            textAlign = TextAlign.End,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
         )
     }
 }
@@ -695,7 +709,7 @@ fun EmptyStateView(
                 modifier = Modifier
                     .size(56.dp)
                     .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceContainerLowest),
+                    .background(elevatedCardColor()),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(

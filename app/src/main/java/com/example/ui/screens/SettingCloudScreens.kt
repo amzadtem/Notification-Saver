@@ -46,14 +46,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.domain.model.MediaType
 import com.example.ui.MainUiState
 import com.example.ui.i18n.LocalAppLocale
 import com.example.ui.i18n.appString
+import com.example.ui.theme.elevatedCardColor
 import com.example.ui.theme.statusDangerColor
 import com.example.ui.theme.statusSuccessColor
+import com.example.ui.theme.subtleCardBorder
 import com.example.util.SystemHelpers
 
 @Composable
@@ -90,7 +94,8 @@ fun GoogleSheetsConfigScreen(
                 item {
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                        color = elevatedCardColor(),
+                        border = subtleCardBorder(),
                         tonalElevation = 1.dp,
                     ) {
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -112,20 +117,22 @@ fun GoogleSheetsConfigScreen(
                                 FilledTonalButton(
                                     onClick = { onTestConnection(url) },
                                     enabled = !state.isTestingConnection,
+                                    contentPadding = PaddingValues(horizontal = 10.dp),
                                     modifier = Modifier.weight(1f).height(48.dp),
                                 ) {
                                     if (state.isTestingConnection) {
                                         CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                                     } else {
-                                        Text(appString(R.string.sheets_test_connection), maxLines = 1)
+                                        Text(appString(R.string.sheets_test_connection), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     }
                                 }
                                 OutlinedButton(
                                     onClick = { onInitializeSheets(url) },
                                     enabled = !state.isTestingConnection,
+                                    contentPadding = PaddingValues(horizontal = 10.dp),
                                     modifier = Modifier.weight(1f).height(48.dp),
                                 ) {
-                                    Text(appString(R.string.sheets_init_tabs), maxLines = 1)
+                                    Text(appString(R.string.sheets_init_tabs), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                             }
                             if (!state.feedbackBanner.isNullOrBlank()) {
@@ -186,7 +193,8 @@ fun StorageSyncScreen(
                 item {
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                        color = elevatedCardColor(),
+                        border = subtleCardBorder(),
                         tonalElevation = 1.dp,
                     ) {
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -212,7 +220,8 @@ fun StorageSyncScreen(
                 item {
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                        color = elevatedCardColor(),
+                        border = subtleCardBorder(),
                         tonalElevation = 1.dp,
                     ) {
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -250,6 +259,7 @@ fun StorageSyncScreen(
                         Button(
                             onClick = onManualSync,
                             enabled = !state.syncProgress.isRunning,
+                            contentPadding = PaddingValues(horizontal = 10.dp),
                             modifier = Modifier.weight(1f).height(48.dp).testTag("manual_sync_button"),
                         ) {
                             if (state.syncProgress.isRunning) {
@@ -259,20 +269,21 @@ fun StorageSyncScreen(
                                     color = MaterialTheme.colorScheme.onPrimary,
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(appString(R.string.sync_loading_button_syncing), maxLines = 1)
+                                Text(appString(R.string.sync_loading_button_syncing), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             } else {
                                 Icon(Icons.Rounded.Sync, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text(appString(R.string.storage_sync_now), maxLines = 1)
+                                Text(appString(R.string.storage_sync_now), maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                         FilledTonalButton(
                             onClick = onManualCleanup,
+                            contentPadding = PaddingValues(horizontal = 10.dp),
                             modifier = Modifier.weight(1f).height(48.dp).testTag("manual_cleanup_button"),
                         ) {
                             Icon(Icons.Rounded.AutoDelete, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(appString(R.string.storage_run_cleanup), maxLines = 1)
+                            Text(appString(R.string.storage_run_cleanup), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
@@ -307,11 +318,13 @@ fun StorageSyncScreen(
                     items(state.syncLogs.take(15), key = { "sync_${it.id}" }) { log ->
                         Surface(
                             shape = MaterialTheme.shapes.medium,
-                            color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                            color = elevatedCardColor(),
+                            border = subtleCardBorder(),
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxWidth().padding(12.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.Top,
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text("${log.operation} • ${log.status}", style = MaterialTheme.typography.labelLarge)
@@ -319,10 +332,12 @@ fun StorageSyncScreen(
                                         Text(log.errorMessage, style = MaterialTheme.typography.labelSmall, color = dangerColor)
                                     }
                                 }
+                                Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     SystemHelpers.formatRelativeTime(log.timestamp, locale),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
                                 )
                             }
                         }
@@ -344,11 +359,13 @@ fun StorageSyncScreen(
                     items(state.cleanupLogs.take(10), key = { "clean_${it.id}" }) { log ->
                         Surface(
                             shape = MaterialTheme.shapes.medium,
-                            color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                            color = elevatedCardColor(),
+                            border = subtleCardBorder(),
                         ) {
                             Row(
                                 modifier = Modifier.fillMaxWidth().padding(12.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.Top,
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
@@ -364,10 +381,12 @@ fun StorageSyncScreen(
                                         Text(log.errorMessage, style = MaterialTheme.typography.labelSmall, color = dangerColor)
                                     }
                                 }
+                                Spacer(modifier = Modifier.width(8.dp))
                                 Text(
                                     SystemHelpers.formatRelativeTime(log.timestamp, locale),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
                                 )
                             }
                         }
@@ -389,7 +408,8 @@ private fun StatusCard(
     val dangerColor = statusDangerColor()
     Surface(
         shape = MaterialTheme.shapes.large,
-        color = if (connected) successColor.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceContainerLowest,
+        color = if (connected) successColor.copy(alpha = 0.12f) else elevatedCardColor(),
+        border = subtleCardBorder(),
         tonalElevation = 1.dp,
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -419,9 +439,26 @@ private fun StatusCard(
 @Composable
 private fun InfoLine(label: String, value: String) {
     Column {
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(value, style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.Top,
+        ) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(0.9f),
+            )
+            Spacer(modifier = Modifier.width(12.dp))
+            Text(
+                text = value,
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                textAlign = TextAlign.End,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1.1f),
+            )
         }
         HorizontalDivider(
             color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f),

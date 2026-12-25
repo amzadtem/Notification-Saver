@@ -12,10 +12,12 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -44,6 +46,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -71,9 +74,11 @@ import com.example.ui.components.NotificationItemCard
 import com.example.ui.i18n.appString
 import com.example.ui.theme.BrandMint
 import com.example.ui.theme.BrandPetrol
+import com.example.ui.theme.elevatedCardColor
 import com.example.ui.theme.statusDangerColor
 import com.example.ui.theme.statusSuccessColor
 import com.example.ui.theme.statusWarningColor
+import com.example.ui.theme.subtleCardBorder
 import com.example.util.SystemHelpers
 
 @Composable
@@ -126,7 +131,9 @@ fun DashboardScreen(
             item(key = "kpi_grid") {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Min),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         StatTile(
@@ -134,18 +141,20 @@ fun DashboardScreen(
                             value = summary.totalCount.toString(),
                             icon = Icons.Rounded.NotificationsActive,
                             accent = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).fillMaxSize(),
                         )
                         StatTile(
                             title = appString(R.string.dashboard_stat_today),
                             value = summary.todayCount.toString(),
                             icon = Icons.Rounded.Today,
                             accent = MaterialTheme.colorScheme.secondary,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).fillMaxSize(),
                         )
                     }
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(IntrinsicSize.Min),
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         StatTile(
@@ -153,7 +162,7 @@ fun DashboardScreen(
                             value = summary.last7DaysCount.toString(),
                             icon = Icons.Rounded.DateRange,
                             accent = MaterialTheme.colorScheme.tertiary,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier.weight(1f).fillMaxSize(),
                         )
                         StatTile(
                             title = appString(R.string.dashboard_stat_authorized_apps),
@@ -162,6 +171,7 @@ fun DashboardScreen(
                             accent = statusSuccessColor(),
                             modifier = Modifier
                                 .weight(1f)
+                                .fillMaxSize()
                                 .clip(MaterialTheme.shapes.medium)
                                 .clickable(onClick = onOpenAppPermissions),
                         )
@@ -208,6 +218,7 @@ fun DashboardScreen(
                 ) {
                     FilledTonalButton(
                         onClick = onOpenAppPermissions,
+                        contentPadding = PaddingValues(horizontal = 12.dp),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
@@ -215,10 +226,11 @@ fun DashboardScreen(
                     ) {
                         Icon(Icons.Rounded.Apps, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(appString(R.string.dashboard_quick_apps), maxLines = 1)
+                        Text(appString(R.string.dashboard_quick_apps), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     FilledTonalButton(
                         onClick = onSendTestAlert,
+                        contentPadding = PaddingValues(horizontal = 12.dp),
                         modifier = Modifier
                             .weight(1f)
                             .height(48.dp)
@@ -265,7 +277,8 @@ fun DashboardScreen(
                 item(key = "empty_recent") {
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                        color = elevatedCardColor(),
+                        border = subtleCardBorder(),
                         tonalElevation = 1.dp,
                     ) {
                         EmptyStateView(
@@ -377,6 +390,8 @@ private fun DashboardHeroCard(
                     shape = RoundedCornerShape(50),
                     color = Color.White.copy(alpha = 0.14f),
                     modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .heightIn(min = 38.dp)
                         .clip(RoundedCornerShape(50))
                         .clickable(enabled = hasAccess, onClick = onToggleAutoSave)
                         .testTag("hero_status_pill"),
@@ -414,7 +429,8 @@ private fun CloudSyncStatusCard(
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        color = elevatedCardColor(),
+        border = subtleCardBorder(),
         tonalElevation = 1.dp,
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -430,15 +446,14 @@ private fun CloudSyncStatusCard(
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(12.dp))
                     .clickable(onClick = onStorageClick)
-                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
-                    .padding(horizontal = 12.dp, vertical = 10.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.65f))
+                    .padding(horizontal = 8.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                MiniSyncStat(Icons.Rounded.CloudQueue, appString(R.string.dashboard_sync_pending), pendingCount.toString(), statusWarningColor())
-                MiniSyncStat(Icons.Rounded.CloudDone, appString(R.string.dashboard_sync_synced), syncedCount.toString(), statusSuccessColor())
-                MiniSyncStat(Icons.Rounded.CloudOff, appString(R.string.dashboard_sync_failed), failedCount.toString(), statusDangerColor())
-                MiniSyncStat(Icons.Rounded.AutoDelete, retentionLabel, localSizeText, MaterialTheme.colorScheme.primary)
+                MiniSyncStat(Icons.Rounded.CloudQueue, appString(R.string.dashboard_sync_pending), pendingCount.toString(), statusWarningColor(), Modifier.weight(1f))
+                MiniSyncStat(Icons.Rounded.CloudDone, appString(R.string.dashboard_sync_synced), syncedCount.toString(), statusSuccessColor(), Modifier.weight(1f))
+                MiniSyncStat(Icons.Rounded.CloudOff, appString(R.string.dashboard_sync_failed), failedCount.toString(), statusDangerColor(), Modifier.weight(1f))
+                MiniSyncStat(Icons.Rounded.AutoDelete, retentionLabel, localSizeText, MaterialTheme.colorScheme.primary, Modifier.weight(1f))
             }
             Text(
                 text = appString(R.string.dashboard_local_media_format, localMediaCount),
@@ -473,12 +488,19 @@ private fun ConnectionBadge(
         ) {
             Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
             Spacer(modifier = Modifier.width(8.dp))
-            Column {
-                Text(title, style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold), maxLines = 1)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    title,
+                    style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Text(
                     text = if (connected) appString(R.string.dashboard_connected) else appString(R.string.dashboard_setup_needed),
                     style = MaterialTheme.typography.labelSmall,
                     color = tint,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -486,11 +508,33 @@ private fun ConnectionBadge(
 }
 
 @Composable
-private fun MiniSyncStat(icon: ImageVector, label: String, value: String, tint: Color) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+private fun MiniSyncStat(
+    icon: ImageVector,
+    label: String,
+    value: String,
+    tint: Color,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier = modifier.padding(horizontal = 2.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
         Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(16.dp))
-        Text(value, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurface)
-        Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(modifier = Modifier.height(2.dp))
+        Text(
+            value,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            label,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 
@@ -503,7 +547,8 @@ private fun DailyActivityChartCard(dailyStats: List<DailyStat>) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        color = elevatedCardColor(),
+        border = subtleCardBorder(),
         tonalElevation = 1.dp,
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -542,18 +587,24 @@ private fun DailyActivityChartCard(dailyStats: List<DailyStat>) {
                 }
             }
             Spacer(modifier = Modifier.height(8.dp))
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceAround) {
+            Row(modifier = Modifier.fillMaxWidth()) {
                 dailyStats.forEach { stat ->
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
                         Text(
                             text = stat.count.toString(),
                             style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
                             color = if (stat.count > 0) barColor else MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
                         )
                         Text(
                             text = stat.dateLabel,
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
@@ -622,15 +673,16 @@ private fun StatTile(
     modifier: Modifier = Modifier,
 ) {
     Surface(
-        modifier = modifier,
+        modifier = modifier.heightIn(min = 76.dp),
         shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        color = elevatedCardColor(),
+        border = subtleCardBorder(),
         tonalElevation = 1.dp,
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(14.dp),
+                .padding(horizontal = 12.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
@@ -642,18 +694,20 @@ private fun StatTile(
             ) {
                 Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(21.dp))
             }
-            Spacer(modifier = Modifier.width(12.dp))
-            Column {
+            Spacer(modifier = Modifier.width(10.dp))
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = value,
                     style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
                     color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = title,
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -670,7 +724,8 @@ private fun TopAppsCard(
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        color = elevatedCardColor(),
+        border = subtleCardBorder(),
         tonalElevation = 1.dp,
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -708,6 +763,7 @@ private fun TopAppsCard(
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f),
                             )
+                            Spacer(modifier = Modifier.width(8.dp))
                             Text(
                                 text = stat.count.toString(),
                                 style = MaterialTheme.typography.labelLarge,

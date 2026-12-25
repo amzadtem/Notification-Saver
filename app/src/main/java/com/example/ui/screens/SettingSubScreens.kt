@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -20,6 +22,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -79,8 +83,10 @@ import com.example.ui.components.AppInitialAvatar
 import com.example.ui.components.BrandLogo
 import com.example.ui.i18n.LocalAppLocale
 import com.example.ui.i18n.appString
+import com.example.ui.theme.elevatedCardColor
 import com.example.ui.theme.statusSuccessColor
 import com.example.ui.theme.statusWarningColor
+import com.example.ui.theme.subtleCardBorder
 import com.example.util.SystemHelpers
 import kotlinx.coroutines.launch
 
@@ -98,7 +104,7 @@ fun SubScreenScaffold(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
-                title = { Text(title, style = MaterialTheme.typography.titleLarge) },
+                title = { Text(title, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
                     IconButton(onClick = onBack, modifier = Modifier.testTag("subscreen_back_button")) {
                         Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = appString(R.string.action_back))
@@ -152,21 +158,24 @@ fun AppPermissionsScreen(
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 6.dp),
                     ) {
-                        Row(
-                            modifier = Modifier.padding(14.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(Icons.Rounded.WarningAmber, contentDescription = null, tint = warningColor)
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(appString(R.string.perms_access_off_title), style = MaterialTheme.typography.titleSmall)
-                                Text(
-                                    appString(R.string.perms_access_off_desc),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f),
-                                )
+                        Column(modifier = Modifier.padding(14.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.Rounded.WarningAmber, contentDescription = null, tint = warningColor)
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(appString(R.string.perms_access_off_title), style = MaterialTheme.typography.titleSmall)
+                                    Text(
+                                        appString(R.string.perms_access_off_desc),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.8f),
+                                    )
+                                }
                             }
-                            TextButton(onClick = onOpenNotificationAccessSettings) {
+                            Spacer(modifier = Modifier.height(10.dp))
+                            Button(
+                                onClick = onOpenNotificationAccessSettings,
+                                modifier = Modifier.fillMaxWidth().height(48.dp),
+                            ) {
                                 Text(appString(R.string.action_enable))
                             }
                         }
@@ -235,7 +244,8 @@ fun AppPermissionsScreen(
                     items(filtered, key = { it.packageName }) { app ->
                         Surface(
                             shape = MaterialTheme.shapes.medium,
-                            color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                            color = elevatedCardColor(),
+                            border = subtleCardBorder(),
                             tonalElevation = 1.dp,
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -343,7 +353,8 @@ fun DataRetentionScreen(
                     val selected = selectedPolicy == policy
                     Surface(
                         shape = MaterialTheme.shapes.medium,
-                        color = if (selected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerLowest,
+                        color = if (selected) MaterialTheme.colorScheme.primaryContainer else elevatedCardColor(),
+                        border = subtleCardBorder(),
                         tonalElevation = 1.dp,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -400,7 +411,8 @@ fun AppSecurityScreen(
                 item {
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                        color = elevatedCardColor(),
+                        border = subtleCardBorder(),
                         tonalElevation = 1.dp,
                     ) {
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -440,11 +452,12 @@ fun AppSecurityScreen(
                                             feedback = msgPinEnabled
                                         }
                                     },
+                                    contentPadding = PaddingValues(horizontal = 10.dp),
                                     modifier = Modifier.weight(1f).height(48.dp),
                                 ) {
                                     Icon(Icons.Rounded.Pin, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text(appString(R.string.security_set_pin), maxLines = 1)
+                                    Text(appString(R.string.security_set_pin), maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                                 FilledTonalButton(
                                     onClick = {
@@ -456,6 +469,7 @@ fun AppSecurityScreen(
                                             feedback = msgPassEnabled
                                         }
                                     },
+                                    contentPadding = PaddingValues(horizontal = 10.dp),
                                     modifier = Modifier.weight(1f).height(48.dp),
                                 ) {
                                     Icon(Icons.Rounded.Password, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -484,7 +498,8 @@ fun AppSecurityScreen(
                 item {
                     Surface(
                         shape = MaterialTheme.shapes.large,
-                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                        color = elevatedCardColor(),
+                        border = subtleCardBorder(),
                         tonalElevation = 1.dp,
                     ) {
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -528,17 +543,23 @@ fun AppSecurityScreen(
                                         color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh,
                                         modifier = Modifier
                                             .weight(1f)
+                                            .heightIn(min = 48.dp)
                                             .clip(RoundedCornerShape(50))
                                             .clickable { onSelectTimeout(mins) },
                                     ) {
-                                        Text(
-                                            text = label,
-                                            style = MaterialTheme.typography.labelSmall,
-                                            color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-                                            textAlign = TextAlign.Center,
-                                            maxLines = 1,
-                                            modifier = Modifier.padding(vertical = 12.dp, horizontal = 4.dp),
-                                        )
+                                        Box(
+                                            contentAlignment = Alignment.Center,
+                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 10.dp),
+                                        ) {
+                                            Text(
+                                                text = label,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
+                                                textAlign = TextAlign.Center,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -573,6 +594,8 @@ fun AppLockOverlay(
             .background(MaterialTheme.colorScheme.background)
             .statusBarsPadding()
             .navigationBarsPadding()
+            .imePadding()
+            .verticalScroll(rememberScrollState())
             .padding(28.dp),
         contentAlignment = Alignment.Center,
     ) {

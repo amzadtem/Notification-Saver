@@ -66,6 +66,7 @@ import com.example.ui.i18n.LocalAppResources
 import com.example.ui.i18n.appString
 import com.example.ui.theme.BrandMint
 import com.example.ui.theme.BrandPetrol
+import com.example.ui.theme.elevatedCardColor
 
 /**
  * Full-screen animated overlay shown whenever Google Sheets sync is running.
@@ -160,7 +161,7 @@ fun SyncLoadingOverlay(
             ) {
                 Surface(
                     shape = RoundedCornerShape(28.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                    color = elevatedCardColor(),
                     tonalElevation = 8.dp,
                     shadowElevation = 16.dp,
                     border = BorderStroke(

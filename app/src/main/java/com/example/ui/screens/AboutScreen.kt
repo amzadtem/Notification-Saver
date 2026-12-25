@@ -57,10 +57,13 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.ui.components.BrandLogo
 import com.example.ui.i18n.appString
+import com.example.ui.theme.elevatedCardColor
+import com.example.ui.theme.subtleCardBorder
 import com.example.util.SystemHelpers
 import java.util.Calendar
 
@@ -89,6 +92,8 @@ fun AboutScreen(
                     Text(
                         text = appString(R.string.about_title),
                         style = MaterialTheme.typography.titleLarge,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 },
                 navigationIcon = {
@@ -127,7 +132,8 @@ fun AboutScreen(
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(28.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                        color = elevatedCardColor(),
+                        border = subtleCardBorder(),
                         tonalElevation = 2.dp,
                     ) {
                         Box(
@@ -137,7 +143,7 @@ fun AboutScreen(
                                     Brush.verticalGradient(
                                         colors = listOf(
                                             MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f),
-                                            MaterialTheme.colorScheme.surfaceContainerLowest,
+                                            elevatedCardColor(),
                                         )
                                     )
                                 )
@@ -203,7 +209,8 @@ fun AboutScreen(
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         shape = MaterialTheme.shapes.large,
-                        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+                        color = elevatedCardColor(),
+                        border = subtleCardBorder(),
                         tonalElevation = 1.dp,
                     ) {
                         Column(modifier = Modifier.fillMaxWidth()) {
@@ -265,6 +272,8 @@ fun AboutScreen(
                                             textDecoration = TextDecoration.Underline,
                                         ),
                                         color = MaterialTheme.colorScheme.primary,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
                                     )
                                 }
                                 Spacer(modifier = Modifier.width(8.dp))
